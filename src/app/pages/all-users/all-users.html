@@ -1,0 +1,37 @@
+<div class="users-container">
+  @if (vm$ | async; as vm) {
+    @if (vm.mode === 'search') {
+      <div class="users-search-header">
+        <h3 class="users-title">Search result</h3>
+        <span class="users-subtitle">ID: {{ vm.searchId }}</span>
+      </div>
+
+      @if (vm.notFound) {
+        <p-message severity="warn" text="No user found with this ID." />
+      } @else {
+        <div class="users-grid">
+          @for (user of vm.users; track user.id) {
+            <app-user-card [user]="user" />
+          }
+        </div>
+      }
+    } @else {
+      <h3 class="users-title">All users</h3>
+
+      <div class="users-grid">
+        @for (user of vm.users; track user.id) {
+          <app-user-card [user]="user" />
+        }
+      </div>
+
+      <div class="users-paginator">
+        <p-paginator
+          [rows]="vm.rows"
+          [totalRecords]="vm.total"
+          [first]="(vm.page - 1) * vm.rows"
+          (onPageChange)="onPageChange($event)"
+        />
+      </div>
+    }
+  }
+</div>

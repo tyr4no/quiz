@@ -1,0 +1,42 @@
+<p-toolbar>
+  <div class="p-toolbar-group-start">
+    <h2 class="header-title">Users Search Engine</h2>
+  </div>
+
+  <div class="p-toolbar-group-center">
+    <p-iconfield>
+      <p-inputicon class="pi pi-search" />
+      <input
+        type="text"
+        pInputText
+        inputmode="numeric"
+        aria-label="Search user by id"
+        placeholder="Search by ID"
+        [formControl]="searchControl"
+      />
+    </p-iconfield>
+  </div>
+
+  <div class="p-toolbar-group-end">
+    <p-button
+      label="Note"
+      icon="pi pi-info-circle"
+      severity="secondary"
+      size="small"
+      (onClick)="showNote()"
+    />
+  </div>
+</p-toolbar>
+
+<p-dialog
+  header="Important Notes"
+  [(visible)]="noteVisible"
+  [modal]="true"
+  [style]="{ width: '32rem' }"
+  [draggable]="false"
+  [resizable]="false"
+>
+  <p>
+   I have completed the task you gave me. I wanted to add that this is pretty basic for what I have experience with, I wanted to include this link to a project that I am very proud of, that has similar functionalities to this project. Link: <a href="https://tyr4no.github.io/movieprojectbuild/">https://tyr4no.github.io/movieprojectbuild/</a>
+  </p>
+</p-dialog>

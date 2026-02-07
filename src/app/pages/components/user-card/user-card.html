@@ -1,0 +1,13 @@
+<a
+  class="user-card-link"
+  [routerLink]="['/users', user().id]"
+  [attr.aria-label]="'View details for ' + fullName()"
+>
+  <p-card styleClass="user-card">
+    <ng-template pTemplate="header">
+      <img class="user-card-img" [src]="user().avatar" [alt]="fullName()" />
+    </ng-template>
+    <ng-template pTemplate="title">{{ fullName() }}</ng-template>
+    <ng-template pTemplate="subtitle">ID: {{ user().id }}</ng-template>
+  </p-card>
+</a>

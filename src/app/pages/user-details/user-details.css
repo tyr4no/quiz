@@ -1,0 +1,53 @@
+.details-container {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+  animation: pageFadeIn 180ms ease-out both;
+}
+
+.details-back {
+  justify-self: start;
+  width: fit-content;
+}
+
+.details-avatar {
+  display: flex;
+  justify-content: center;
+  padding-top: 1.25rem;
+}
+
+.details-avatar-img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.details-meta {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.details-notfound {
+  display: grid;
+  justify-items: start;
+}
+
+:host ::ng-deep .details-card {
+  overflow: hidden;
+}

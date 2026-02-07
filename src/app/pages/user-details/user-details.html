@@ -1,0 +1,39 @@
+<div class="details-container">
+  <button
+    type="button"
+    pButton
+    class="details-back"
+    icon="pi pi-arrow-left"
+    label="Back"
+    severity="info"
+    size="small"
+    (click)="goBack()"
+  ></button>
+
+  @if (vm$ | async; as vm) {
+    @if (vm.user) {
+      <p-card styleClass="details-card">
+        <div class="details-avatar">
+          <img
+            class="details-avatar-img"
+            [src]="vm.user.avatar"
+            [alt]="vm.fullName ?? 'User avatar'"
+          />
+        </div>
+
+        <ng-template pTemplate="title">{{ vm.fullName }}</ng-template>
+        <ng-template pTemplate="subtitle">ID: {{ vm.user.id }}</ng-template>
+
+        <div class="details-meta">
+          <div><strong>Email:</strong> {{ vm.user.email }}</div>
+          <div><strong>First name:</strong> {{ vm.user.first_name }}</div>
+          <div><strong>Last name:</strong> {{ vm.user.last_name }}</div>
+        </div>
+      </p-card>
+    } @else {
+      <div class="details-notfound">
+        <p-message severity="warn" text="User not found." />
+      </div>
+    }
+  }
+</div>
